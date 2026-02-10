@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proyectos — Zona Estudio</title>
+  <meta name="description" content="Portafolio de proyectos de arquitectura de Zona Estudio. Residencial, comercial, corporativo y espacio público.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>▲</text></svg>">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header header--solid" id="header">
+    <div class="header__inner">
+      <a href="/" class="header__logo">
+        <span class="header__logo-mark">Z</span>
+        <span class="header__logo-text">ZONA ESTUDIO</span>
+      </a>
+      <nav class="header__nav" id="nav">
+        <a href="/" class="header__link">Inicio</a>
+        <a href="/proyectos.html" class="header__link header__link--active">Proyectos</a>
+        <a href="/nosotros.html" class="header__link">Nosotros</a>
+        <a href="/contacto.html" class="header__link">Contacto</a>
+      </nav>
+      <button class="header__menu" id="menuToggle" aria-label="Menú">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Nav -->
+  <div class="mobile-nav" id="mobileNav">
+    <nav class="mobile-nav__inner">
+      <a href="/" class="mobile-nav__link">Inicio</a>
+      <a href="/proyectos.html" class="mobile-nav__link">Proyectos</a>
+      <a href="/nosotros.html" class="mobile-nav__link">Nosotros</a>
+      <a href="/contacto.html" class="mobile-nav__link">Contacto</a>
+    </nav>
+    <div class="mobile-nav__footer">
+      <p>contacto@zonaestudio.mx</p>
+      <p>+52 (55) 1234 5678</p>
+    </div>
+  </div>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <span class="section__tag reveal">Portafolio</span>
+      <h1 class="page-header__title reveal">Nuestros<br>Proyectos</h1>
+      <p class="page-header__subtitle reveal">Una selección de nuestro trabajo en arquitectura residencial, comercial y espacio público.</p>
+    </div>
+  </section>
+
+  <!-- Filters -->
+  <section class="filters-bar">
+    <div class="container">
+      <div class="filters" id="filters">
+        <button class="filter-btn filter-btn--active" data-filter="all">Todos</button>
+        <button class="filter-btn" data-filter="residencial">Residencial</button>
+        <button class="filter-btn" data-filter="comercial">Comercial</button>
+        <button class="filter-btn" data-filter="corporativo">Corporativo</button>
+        <button class="filter-btn" data-filter="interiorismo">Interiorismo</button>
+        <button class="filter-btn" data-filter="publico">Espacio Público</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Grid -->
+  <section class="section section--projects">
+    <div class="container">
+      <div class="projects-masonry" id="projectsGrid">
+
+        <a href="#" class="project-card reveal" data-category="interiorismo" data-project="bano-luxury" id="bano-luxury">
+          <div class="project-card__img-wrap">
+            <img src="/img/bano-interiorismo.jpg" alt="Baño Luxury — Interiorismo" class="project-card__img" loading="lazy">
+          </div>
+          <div class="project-card__info">
+            <span class="project-card__category">Interiorismo</span>
+            <h3 class="project-card__title">Baño Luxury</h3>
+            <p class="project-card__location">Ciudad de México — 2025</p>
+            <p class="project-card__area">Diseño de interiores</p>
+          </div>
+        </a>
+
+        <a href="#" class="project-card project-card--tall reveal" data-category="residencial" data-project="terraza-velarias" id="terraza-velarias">
+          <div class="project-card__img-wrap">
+            <img src="/img/terraza-nocturna.jpg" alt="Terraza con Velarias — Vista nocturna" class="project-card__img" loading="lazy">
+          </div>
+          <div class="project-card__info">
+            <span class="project-card__category">Residencial</span>
+            <h3 class="project-card__title">Terraza con Velarias</h3>
+            <p class="project-card__location">Ciudad de México — 2025</p>
+            <p class="project-card__area">Vista nocturna</p>
+          </div>
+        </a>
+
+        <a href="#" class="project-card reveal" data-category="residencial" data-project="terraza-dia">
+          <div class="project-card__img-wrap">
+            <img src="/img/terraza-diurna.jpg" alt="Terraza con Velarias — Vista diurna" class="project-card__img" loading="lazy">
+          </div>
+          <div class="project-card__info">
+            <span class="project-card__category">Residencial</span>
+            <h3 class="project-card__title">Terraza con Velarias</h3>
+            <p class="project-card__location">Ciudad de México — 2025</p>
+            <p class="project-card__area">Vista diurna</p>
+          </div>
+        </a>
+
+        <a href="#" class="project-card project-card--tall reveal" data-category="comercial" data-project="stand-anuies" id="stand-anuies">
+          <div class="project-card__img-wrap">
+            <img src="/img/stand-anuies.jpg" alt="Stand ANUIES" class="project-card__img" loading="lazy">
+          </div>
+          <div class="project-card__info">
+            <span class="project-card__category">Comercial</span>
+            <h3 class="project-card__title">Stand ANUIES</h3>
+            <p class="project-card__location">Ciudad de México — 2025</p>
+            <p class="project-card__area">Diseño de exhibición</p>
+          </div>
+        </a>
+
+        <a href="#" class="project-card reveal" data-category="interiorismo" data-project="gimnasio" id="gimnasio">
+          <div class="project-card__img-wrap">
+            <img src="/img/gimnasio-interiorismo.jpg" alt="Gimnasio Residencial" class="project-card__img" loading="lazy">
+          </div>
+          <div class="project-card__info">
+            <span class="project-card__category">Interiorismo</span>
+            <h3 class="project-card__title">Gimnasio Residencial</h3>
+            <p class="project-card__location">Ciudad de México — 2024</p>
+            <p class="project-card__area">Interiorismo deportivo</p>
+          </div>
+        </a>
+
+        <a href="#" class="project-card project-card--tall reveal" data-category="comercial" data-project="centro-cultural">
+          <div class="project-card__img-wrap">
+            <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=800&q=80" alt="Centro Cultural Coyoacán" class="project-card__img" loading="lazy">
+          </div>
+          <div class="project-card__info">
+            <span class="project-card__category">Espacio Público</span>
+            <h3 class="project-card__title">Centro Cultural Coyoacán</h3>
+            <p class="project-card__location">Ciudad de México — 2021</p>
+            <p class="project-card__area">4,500 m²</p>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox__close" id="lightboxClose" aria-label="Cerrar">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="lightbox__content">
+      <img src="" alt="" class="lightbox__img" id="lightboxImg">
+    </div>
+    <div class="lightbox__info" id="lightboxInfo">
+      <h3 class="lightbox__title"></h3>
+      <p class="lightbox__desc"></p>
+    </div>
+    <button class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" aria-label="Anterior">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    </button>
+    <button class="lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="Siguiente">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <span class="footer__logo">ZONA ESTUDIO</span>
+          <p class="footer__tagline">Arquitectura con propósito</p>
+        </div>
+        <div class="footer__col">
+          <h4 class="footer__heading">Navegación</h4>
+          <a href="/" class="footer__link">Inicio</a>
+          <a href="/proyectos.html" class="footer__link">Proyectos</a>
+          <a href="/nosotros.html" class="footer__link">Nosotros</a>
+          <a href="/contacto.html" class="footer__link">Contacto</a>
+        </div>
+        <div class="footer__col">
+          <h4 class="footer__heading">Contacto</h4>
+          <a href="mailto:contacto@zonaestudio.mx" class="footer__link">contacto@zonaestudio.mx</a>
+          <a href="tel:+525512345678" class="footer__link">+52 (55) 1234 5678</a>
+          <p class="footer__link">Ciudad de México, México</p>
+        </div>
+        <div class="footer__col">
+          <h4 class="footer__heading">Redes</h4>
+          <a href="#" class="footer__link" target="_blank" rel="noopener">Instagram</a>
+          <a href="#" class="footer__link" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="#" class="footer__link" target="_blank" rel="noopener">Pinterest</a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>&copy; 2026 Zona Estudio. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>
