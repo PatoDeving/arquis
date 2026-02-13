@@ -107,7 +107,7 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: opacity 0.5s var(--ease), visibility 0.5s;
+  transition: opacity 0.8s var(--ease), visibility 0.8s;
 }
 
 .loader.is-hidden {
@@ -125,7 +125,7 @@ button {
   height: 2px;
   background: var(--accent);
   margin: 0 auto 1.5rem;
-  animation: loaderLine 1.2s var(--ease) infinite;
+  animation: loaderLine 1.8s var(--ease) infinite;
   transform-origin: left;
 }
 

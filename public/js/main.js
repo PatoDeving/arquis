@@ -9,10 +9,10 @@
   const loader = document.getElementById('loader');
   if (loader) {
     window.addEventListener('load', () => {
-      setTimeout(() => loader.classList.add('is-hidden'), 1200);
+      setTimeout(() => loader.classList.add('is-hidden'), 2500);
     });
-    // Fallback: hide loader after 3s no matter what
-    setTimeout(() => loader.classList.add('is-hidden'), 3000);
+    // Fallback: hide loader after 5s no matter what
+    setTimeout(() => loader.classList.add('is-hidden'), 5000);
   }
 
   // ── Header scroll ──────────────────────
