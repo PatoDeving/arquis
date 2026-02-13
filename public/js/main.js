@@ -9,7 +9,7 @@
   const loader = document.getElementById('loader');
   if (loader) {
     window.addEventListener('load', () => {
-      setTimeout(() => loader.classList.add('is-hidden'), 600);
+      setTimeout(() => loader.classList.add('is-hidden'), 1200);
     });
     // Fallback: hide loader after 3s no matter what
     setTimeout(() => loader.classList.add('is-hidden'), 3000);
@@ -24,8 +24,15 @@
     if (header && !header.classList.contains('header--solid')) {
       header.classList.toggle('header--scrolled', y > 50);
     }
+    // Fade scroll indicator near bottom of page
+    if (scrollIndicator) {
+      const nearBottom = (window.innerHeight + y) >= (document.body.scrollHeight - 300);
+      scrollIndicator.classList.toggle('is-faded', nearBottom);
+    }
     lastScroll = y;
   }
+
+  const scrollIndicator = document.getElementById('scrollIndicator');
 
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
@@ -94,7 +101,7 @@
 
   function animateCounter(el) {
     const target = parseInt(el.dataset.count, 10);
-    const duration = 1500;
+    const duration = 2500;
     const start = performance.now();
 
     function update(now) {
@@ -262,7 +269,7 @@
 
     document.querySelectorAll('img[loading="lazy"]').forEach(img => {
       img.style.opacity = '0';
-      img.style.transition = 'opacity 0.6s ease';
+      img.style.transition = 'opacity 1.2s ease';
       if (img.complete) {
         img.style.opacity = '1';
       } else {

@@ -42,11 +42,11 @@
   --container: 1280px;
   --header-h: 80px;
 
-  /* Motion */
+  /* Motion — durations increased per client request */
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out: cubic-bezier(0.33, 1, 0.68, 1);
-  --duration: 0.6s;
-  --duration-fast: 0.3s;
+  --duration: 1.2s;
+  --duration-fast: 0.5s;
 }
 
 html {
@@ -199,6 +199,45 @@ button {
   font-weight: 500;
 }
 
+/* Logo social hover dropdown */
+.header__logo {
+  position: relative;
+}
+
+.header__logo-socials {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity var(--duration-fast), visibility var(--duration-fast), transform var(--duration-fast) var(--ease);
+}
+
+.header__logo:hover .header__logo-socials {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.header__logo-socials a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  color: var(--text-muted);
+  transition: color var(--duration-fast), transform var(--duration-fast);
+}
+
+.header__logo-socials a:hover {
+  color: var(--accent);
+  transform: scale(1.15);
+}
+
 .header__nav {
   display: flex;
   gap: 2.5rem;
@@ -329,7 +368,7 @@ button {
   height: 100%;
   object-fit: cover;
   transform: scale(1.05);
-  animation: heroZoom 20s var(--ease) forwards;
+  animation: heroZoom 30s var(--ease) forwards;
 }
 
 @keyframes heroZoom {
@@ -409,14 +448,16 @@ button {
 }
 
 .hero__scroll {
-  position: absolute;
+  position: fixed;
   right: clamp(1.25rem, 4vw, 3rem);
-  bottom: var(--space-xl);
-  z-index: 2;
+  bottom: 2rem;
+  z-index: 90;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.75rem;
+  mix-blend-mode: difference;
+  transition: opacity 0.5s ease;
 }
 
 .hero__scroll span {
@@ -443,12 +484,23 @@ button {
   width: 100%;
   height: 100%;
   background: var(--accent);
-  animation: scrollLine 2s var(--ease) infinite;
+  animation: scrollLine 3s var(--ease) infinite;
 }
 
 @keyframes scrollLine {
   0% { top: -100%; }
   100% { top: 100%; }
+}
+
+.hero__scroll.is-faded {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 480px) {
+  .hero__scroll {
+    display: none;
+  }
 }
 
 /* ========================================
@@ -589,15 +641,42 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform var(--duration) var(--ease);
+  filter: grayscale(60%) brightness(0.9);
+  transition: transform var(--duration) var(--ease), filter var(--duration) var(--ease);
 }
 
 .project-card:hover .project-card__img {
   transform: scale(1.05);
+  filter: grayscale(0%) brightness(1);
 }
 
 .project-card__info {
   padding: 1.25rem 1.5rem;
+  min-height: 110px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border: 2px solid transparent;
+  transition: background var(--duration-fast) var(--ease), border-color var(--duration-fast) var(--ease);
+}
+
+.project-card:hover .project-card__info {
+  background: var(--lait);
+  border-color: var(--lait);
+}
+
+.project-card:hover .project-card__category {
+  color: var(--lunar);
+}
+
+.project-card:hover .project-card__title {
+  color: var(--lunar);
+}
+
+.project-card:hover .project-card__location,
+.project-card:hover .project-card__area {
+  color: var(--lunar);
+  opacity: 0.7;
 }
 
 .project-card__category {
@@ -627,9 +706,17 @@ button {
   margin-top: 0.15rem;
 }
 
+/* Intercalated: odd cards shift down for staggered look */
+.projects-grid .project-card:nth-child(even) {
+  margin-top: 2.5rem;
+}
+
 @media (max-width: 768px) {
   .projects-grid {
     grid-template-columns: 1fr;
+  }
+  .projects-grid .project-card:nth-child(even) {
+    margin-top: 0;
   }
 }
 
@@ -1282,7 +1369,7 @@ button {
 
 .footer__grid {
   display: grid;
-  grid-template-columns: 1.5fr repeat(3, 1fr);
+  grid-template-columns: 1.5fr 1fr 1fr;
   gap: 3rem;
 }
 
@@ -1321,8 +1408,36 @@ a.footer__link:hover {
   color: var(--text);
 }
 
+/* Footer social icons row */
+.footer__socials {
+  display: flex;
+  gap: 1.25rem;
+  margin-top: var(--space-lg);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--border);
+  justify-content: center;
+}
+
+.footer__social-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--text-muted);
+  transition: color var(--duration-fast), border-color var(--duration-fast), transform var(--duration-fast);
+}
+
+.footer__social-icon:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  transform: scale(1.1);
+}
+
 .footer__bottom {
-  margin-top: var(--space-xl);
+  margin-top: var(--space-lg);
   padding-top: var(--space-md);
   border-top: 1px solid var(--border);
   font-size: 0.75rem;
@@ -1359,9 +1474,9 @@ a.footer__link:hover {
 }
 
 /* Stagger children */
-.reveal:nth-child(2) { transition-delay: 0.1s; }
-.reveal:nth-child(3) { transition-delay: 0.2s; }
-.reveal:nth-child(4) { transition-delay: 0.3s; }
+.reveal:nth-child(2) { transition-delay: 0.15s; }
+.reveal:nth-child(3) { transition-delay: 0.3s; }
+.reveal:nth-child(4) { transition-delay: 0.45s; }
 
 /* ========================================
    RESPONSIVE FINE-TUNING
@@ -1369,10 +1484,6 @@ a.footer__link:hover {
 @media (max-width: 480px) {
   .hero {
     min-height: 100svh;
-  }
-
-  .hero__scroll {
-    display: none;
   }
 
   .split__stats {
@@ -1404,7 +1515,7 @@ a.footer__link:hover {
 
 /* Print */
 @media print {
-  .header, .hero__scroll, .loader, .lightbox, .mobile-nav {
+  .header, .hero__scroll, .loader, .lightbox, .mobile-nav, #scrollIndicator {
     display: none !important;
   }
 
