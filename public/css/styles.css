@@ -28,8 +28,8 @@
 
   /* Typography */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-display: 'Rounded Elegance', sans-serif;
-  --font-accent: 'Smooth Circulars', sans-serif;
+  --font-display: 'Cormorant Garamond', 'Georgia', serif;
+  --font-accent: 'Cormorant Garamond', 'Georgia', serif;
 
   /* Spacing */
   --space-xs: 0.5rem;
@@ -420,10 +420,10 @@ button {
 
 .hero__title {
   font-family: var(--font-display);
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
-  font-weight: 400;
-  line-height: 1.15;
-  letter-spacing: 0.02em;
+  font-size: clamp(2.8rem, 6.5vw, 5rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
   margin-bottom: var(--space-md);
 }
 
@@ -433,7 +433,8 @@ button {
 
 .hero__title-accent {
   color: var(--accent);
-  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: 400;
 }
 
 .hero__subtitle {
