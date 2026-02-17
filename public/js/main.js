@@ -1,5 +1,5 @@
 /* ========================================
-   ZONA ESTUDIO — Main JavaScript
+   ZONA STUDIO — Main JavaScript
    ======================================== */
 
 (function () {
@@ -7,6 +7,28 @@
 
   // ── Loader ──────────────────────────────
   const loader = document.getElementById('loader');
+  const loaderAnim = document.getElementById('loaderAnim');
+
+  // Sprite animation: 89 frames in a 10-column x 9-row grid (240x135 per frame)
+  if (loaderAnim) {
+    const COLS = 10, ROWS = 9, TOTAL = 89;
+    const FW = 240, FH = 135;
+    const FPS = 30;
+    let frame = 0;
+    const spriteInterval = setInterval(() => {
+      const col = frame % COLS;
+      const row = Math.floor(frame / COLS);
+      loaderAnim.style.backgroundPosition = `-${col * FW}px -${row * FH}px`;
+      frame++;
+      if (frame >= TOTAL) frame = 0; // loop
+    }, 1000 / FPS);
+
+    // Stop animation when loader hides
+    loader.addEventListener('transitionend', () => {
+      clearInterval(spriteInterval);
+    });
+  }
+
   if (loader) {
     window.addEventListener('load', () => {
       setTimeout(() => loader.classList.add('is-hidden'), 2500);

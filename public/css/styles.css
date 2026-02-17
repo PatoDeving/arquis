@@ -1,5 +1,5 @@
 /* ========================================
-   ZONA ESTUDIO — Design System
+   ZONA STUDIO — Design System
    ======================================== */
 
 /* --- Reset & Base --- */
@@ -120,12 +120,21 @@ button {
   text-align: center;
 }
 
+.loader__anim {
+  width: 240px;
+  height: 135px;
+  margin: 0 auto 1.5rem;
+  background: url('/img/logo-anim-sprite.png') 0 0 no-repeat;
+  background-size: 2400px 1215px;
+  /* JS drives the frame stepping via background-position */
+}
+
 .loader__line {
   width: 60px;
   height: 2px;
   background: var(--accent);
   margin: 0 auto 1.5rem;
-  animation: loaderLine 1.8s var(--ease) infinite;
+  animation: loaderLine 1.8s var(--ease) infinite, loaderLineFade 0.8s 0.4s var(--ease) both;
   transform-origin: left;
 }
 
@@ -135,11 +144,28 @@ button {
   100% { transform: scaleX(0); opacity: 0.5; transform-origin: right; }
 }
 
+@keyframes loaderLineFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 .loader__text {
   font-size: 0.75rem;
   letter-spacing: 0.3em;
   color: var(--text-muted);
   font-weight: 500;
+  animation: loaderText 1.6s 0.6s var(--ease) both;
+}
+
+@keyframes loaderText {
+  0% {
+    opacity: 0;
+    letter-spacing: 0.6em;
+  }
+  100% {
+    opacity: 1;
+    letter-spacing: 0.3em;
+  }
 }
 
 /* ========================================
@@ -180,23 +206,11 @@ button {
   z-index: 101;
 }
 
-.header__logo-mark {
-  width: 36px;
-  height: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--accent);
-  color: var(--bg);
-  font-weight: 600;
-  font-size: 1rem;
-  letter-spacing: 0;
-}
-
-.header__logo-text {
-  font-size: 0.75rem;
-  letter-spacing: 0.2em;
-  font-weight: 500;
+.header__logo-img {
+  height: 32px;
+  width: auto;
+  display: block;
+  filter: brightness(0) invert(1);
 }
 
 /* Logo social hover dropdown */
@@ -1374,11 +1388,11 @@ button {
 }
 
 .footer__logo {
-  font-size: 0.8rem;
-  letter-spacing: 0.2em;
-  font-weight: 500;
   display: block;
+  height: 28px;
+  width: auto;
   margin-bottom: 0.5rem;
+  filter: brightness(0) invert(1);
 }
 
 .footer__tagline {
