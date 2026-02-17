@@ -28,7 +28,7 @@
 
   /* Typography */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-display: 'DM Sans', 'Inter', sans-serif;
+  --font-display: 'DM Serif Display', 'Georgia', serif;
   --font-accent: 'DM Serif Display', 'Georgia', serif;
 
   /* Spacing */
@@ -432,10 +432,7 @@ button {
 }
 
 .hero__title-accent {
-  font-family: var(--font-accent);
   color: var(--accent);
-  font-style: italic;
-  font-weight: 400;
 }
 
 .hero__subtitle {
@@ -537,6 +534,10 @@ button {
 
 .section__header {
   margin-bottom: clamp(2.5rem, 6vw, 4rem);
+}
+
+.text-accent {
+  color: var(--accent);
 }
 
 .section__tag {
