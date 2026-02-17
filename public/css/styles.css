@@ -28,7 +28,8 @@
 
   /* Typography */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-display: 'Playfair Display', Georgia, serif;
+  --font-display: 'Rounded Elegance', 'Playfair Display', Georgia, sans-serif;
+  --font-accent: 'Smooth Circulars', 'Playfair Display', Georgia, sans-serif;
 
   /* Spacing */
   --space-xs: 0.5rem;
@@ -431,6 +432,7 @@ button {
 
 .hero__title-accent {
   color: var(--accent);
+  font-family: var(--font-accent);
 }
 
 .hero__subtitle {
