@@ -1359,6 +1359,14 @@ button {
   margin-top: 0.25rem;
 }
 
+.lightbox__counter {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  margin-top: 0.5rem;
+  display: block;
+}
+
 .lightbox__nav {
   position: absolute;
   top: 50%;

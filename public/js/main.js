@@ -139,49 +139,52 @@
     });
   });
 
-  // ── Lightbox ───────────────────────────
+  // ── Lightbox (project gallery) ─────────
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightboxImg');
   const lightboxClose = document.getElementById('lightboxClose');
   const lightboxInfo = document.getElementById('lightboxInfo');
   const lightboxPrev = document.getElementById('lightboxPrev');
   const lightboxNext = document.getElementById('lightboxNext');
+  const lightboxCounter = document.getElementById('lightboxCounter');
 
-  let lightboxItems = [];
+  let lightboxImages = [];
   let lightboxIndex = 0;
+  let lightboxTitle = '';
 
-  // Collect project cards on the projects page
   if (lightbox) {
     const cards = document.querySelectorAll('.projects-masonry .project-card');
 
-    cards.forEach((card, i) => {
-      const img = card.querySelector('.project-card__img');
-      const title = card.querySelector('.project-card__title');
-      const location = card.querySelector('.project-card__location');
-
-      lightboxItems.push({
-        src: img ? img.src.replace('w=800', 'w=1400') : '',
-        title: title ? title.textContent : '',
-        desc: location ? location.textContent : '',
-      });
-
+    cards.forEach((card) => {
       card.addEventListener('click', (e) => {
         e.preventDefault();
-        openLightbox(i);
+        const title = card.querySelector('.project-card__title');
+        const desc = card.querySelector('.project-card__location');
+        const imagesStr = card.dataset.images || '';
+
+        lightboxTitle = title ? title.textContent : '';
+        const descText = desc ? desc.textContent : '';
+
+        // Build gallery from data-images attribute
+        if (imagesStr) {
+          lightboxImages = imagesStr.split(',').map(src => ({
+            src: src.trim(),
+            title: lightboxTitle,
+            desc: descText,
+          }));
+        } else {
+          // Fallback: use the card thumbnail
+          const img = card.querySelector('.project-card__img');
+          lightboxImages = [{ src: img ? img.src : '', title: lightboxTitle, desc: descText }];
+        }
+
+        openLightbox(0);
       });
     });
 
-    if (lightboxClose) {
-      lightboxClose.addEventListener('click', closeLightbox);
-    }
-
-    if (lightboxPrev) {
-      lightboxPrev.addEventListener('click', () => navigateLightbox(-1));
-    }
-
-    if (lightboxNext) {
-      lightboxNext.addEventListener('click', () => navigateLightbox(1));
-    }
+    if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+    if (lightboxPrev) lightboxPrev.addEventListener('click', () => navigateLightbox(-1));
+    if (lightboxNext) lightboxNext.addEventListener('click', () => navigateLightbox(1));
 
     lightbox.addEventListener('click', (e) => {
       if (e.target === lightbox) closeLightbox();
@@ -205,15 +208,16 @@
   function closeLightbox() {
     lightbox.classList.remove('is-open');
     document.body.style.overflow = '';
+    lightboxImages = [];
   }
 
   function navigateLightbox(dir) {
-    lightboxIndex = (lightboxIndex + dir + lightboxItems.length) % lightboxItems.length;
+    lightboxIndex = (lightboxIndex + dir + lightboxImages.length) % lightboxImages.length;
     updateLightbox();
   }
 
   function updateLightbox() {
-    const item = lightboxItems[lightboxIndex];
+    const item = lightboxImages[lightboxIndex];
     if (!item) return;
     lightboxImg.src = item.src;
     lightboxImg.alt = item.title;
@@ -222,6 +226,16 @@
     const descEl = lightboxInfo.querySelector('.lightbox__desc');
     if (titleEl) titleEl.textContent = item.title;
     if (descEl) descEl.textContent = item.desc;
+    if (lightboxCounter) {
+      lightboxCounter.textContent = lightboxImages.length > 1
+        ? (lightboxIndex + 1) + ' / ' + lightboxImages.length
+        : '';
+    }
+
+    // Show/hide nav arrows
+    const showNav = lightboxImages.length > 1;
+    if (lightboxPrev) lightboxPrev.style.display = showNav ? '' : 'none';
+    if (lightboxNext) lightboxNext.style.display = showNav ? '' : 'none';
   }
 
   // ── Contact form ───────────────────────
