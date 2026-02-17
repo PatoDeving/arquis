@@ -28,8 +28,8 @@
 
   /* Typography */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-display: 'Rounded Elegance', 'Playfair Display', Georgia, sans-serif;
-  --font-accent: 'Smooth Circulars', 'Playfair Display', Georgia, sans-serif;
+  --font-display: 'Smooth Circulars', 'Rounded Elegance', sans-serif;
+  --font-accent: 'Rounded Elegance', 'Smooth Circulars', sans-serif;
 
   /* Spacing */
   --space-xs: 0.5rem;
