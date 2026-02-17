@@ -419,11 +419,10 @@ button {
 }
 
 .hero__title {
-  font-family: var(--font-display);
+  font-family: var(--font-accent);
   font-size: clamp(2.5rem, 6vw, 4.5rem);
   font-weight: 400;
   line-height: 1.15;
-  letter-spacing: 0.02em;
   margin-bottom: var(--space-md);
 }
 
@@ -433,9 +432,6 @@ button {
 
 .hero__title-accent {
   color: var(--accent);
-  font-family: var(--font-accent);
-  font-size: 1.15em;
-  line-height: 1;
 }
 
 .hero__subtitle {
